@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #11141a;
+    color: #eeeeee;
+}
+
+#app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+#controls-panel {
+    width: 340px;
+    background-color: #1a1f2c;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+    z-index: 10;
+    overflow-y: auto;
+}
+
+h2 {
+    color: #4f46e5;
+    font-size: 1.4rem;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #334155;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.input-row .input-group {
+    flex: 1;
+}
+
+label {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input, select {
+    background-color: #242b3d;
+    border: 1px solid #334155;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: #4f46e5;
+}
+
+button {
+    background-color: #4f46e5;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 5px;
+}
+
+button:hover {
+    background-color: #4338ca;
+}
+
+#results {
+    background-color: #242b3d;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid #38bdf8;
+    margin-top: 10px;
+}
+
+h3 {
+    color: #38bdf8;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+span {
+    font-weight: bold;
+    color: #fff;
+}
+
+#pasos-calculo {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    background: #151923;
+    padding: 12px;
+    border-radius: 6px;
+    color: #cbd5e1;
+    overflow-x: auto;
+    line-height: 1.6;
+}
+
+#pasos-calculo em {
+    color: #38bdf8;
+    font-style: normal;
+}
+
+.instruction {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    line-height: 1.5;
+    background: #151923;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+code {
+    color: #38bdf8;
+    background: #242b3d;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+#canvas-container {
+    flex-grow: 1;
+    height: 100%;
+    position: relative;
+    cursor: grab;
+}
+
+#canvas-container:active {
+    cursor: grabbing;
+}

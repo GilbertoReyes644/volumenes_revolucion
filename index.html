@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Volúmenes de Revolución</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div id="app-container">
+        <div id="controls-panel">
+            <h2>Volumen de Revolución</h2>
+            <p>Configura tu función matemática:</p>
+            <hr>
+            
+            <div class="input-group">
+                <label for="func-input">Función f(x):</label>
+                <input type="text" id="func-input" value="sqrt(x)" placeholder="Ej: x^2, sin(x), 2*x">
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="limit-a">Límite a:</label>
+                    <input type="number" id="limit-a" value="0" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label for="limit-b">Límite b:</label>
+                    <input type="number" id="limit-b" value="4" step="0.1">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="axis-select">Eje de rotación:</label>
+                <select id="axis-select">
+                    <option value="x">Eje X (Rojo)</option>
+                    <option value="y">Eje Y (Verde)</option>
+                </select>
+            </div>
+
+            <button id="btn-calcular">Graficar y Calcular</button>
+
+            <div id="results">
+                <h3>Resultados:</h3>
+                <p>Volumen aproximado: <span id="vol-val">0.00</span> u³</p>
+                
+                <hr style="margin: 15px 0; background: #334155; border: 0; height: 1px;">
+                
+                <h3>Proceso de Integración:</h3>
+                <div id="pasos-calculo">
+                    </div>
+            </div>
+            
+            <p class="instruction">💡 Usa funciones válidas como: <br>• <code>x^2</code><br>• <code>sqrt(x)</code><br>• <code>sin(x) + 2</code><br>• <code>1/x</code></p>
+        </div>
+
+        <div id="canvas-container"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.0/math.js"></script>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
